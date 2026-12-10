@@ -24,6 +24,30 @@
           "value": "这是第 9 题所问四色阈值在小阶图上的情形。对于最小度为二的最终图，Pękała 给出了 $n\\le 4$ 时的三色策略，以及 $n\\ge 8$ 时至少需要五色的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Unrevealed slots are zero. Legal stops require every degree to be at least two and some degree to be two. The bad-stop check remains present when the fuel reaches zero.",
+        "correspondence": {
+          "conclusion": "For every selected order the existential strategy must handle all adaptive Presenter plays and meet the majority requirement at every legal stop.",
+          "correspondence": "The edge list enumerates all possible unordered pairs. AlgorithmWinsFor places a universal reveal before the reply, then excludes terminalBadFor at every position. Positive class labels represent palette colours.",
+          "definitions": "The undirected simple final graph consists of revealed edges. The majority cap is half the final degree rounded down for each vertex and each palette colour.",
+          "hypotheses": "Presenter reveals one fresh edge at a time and observes earlier colour replies. Algorithm knows the order and final minimum degree and immediately assigns one irreversible palette colour.",
+          "reviewer": "site-review-gANbQeyzndZIUaCPcH60bHE7rQ3FLwppME5L99tHsJA",
+          "scope": "The registered proposition is the joint affirmative part of Problem 11. The file models a separate game for each order. The fixed upstream result is a negation with a five-vertex witness.",
+          "source_statement": "Pękała's Problem 11 in section 6 on page 13 asks for the existence of a strategy using at most four colours at each of the orders five, six and seven when the final minimum degree is two."
+        },
+        "dependencies": "The target imports Mathlib and gives its own finite game definitions. The cited TrureTuring declaration belongs to the separately prepared disproof file.",
+        "domains": "Allowed vertex orders are five, six and seven. Each graph uses the simple undirected pairs of its fixed vertex range and a palette with at most four used colours.",
+        "evidence": {
+          "audit_sha256": "e262a63377560eed817e87983be8085efb0255c3f6a1c23a1fec34d07df01cd0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "08daabeaf7ba55b87c7ce7e6918faee2bc5984ca542312d46efda944d1003ae5"
+        },
+        "nonvacuity": "At each admitted order the Presenter can reveal the edges of a spanning cycle and stop at minimum degree two. This supplies legal plays for each order.",
+        "preparer": "site-publication-0bd8a3a1cf3ee0ecf1944f34071b9dbd8e81bbfa",
+        "reviewer": "site-review-gANbQeyzndZIUaCPcH60bHE7rQ3FLwppME5L99tHsJA",
+        "source_sha256": "4858efbc7cf36ca5d4f4ccaefb7df95e43c97bec835ec45e700deafc3520c79a",
+        "target_digest": "a383f16fcf240ef0a0008ce98145994c313e07436178e0354de22d644e1e6200"
+      },
       "source": {
         "authors": [
           "Paweł Pękała"
@@ -34,7 +58,7 @@
         "revision": "0bd8a3a1cf3ee0ecf1944f34071b9dbd8e81bbfa",
         "sha256": "4858efbc7cf36ca5d4f4ccaefb7df95e43c97bec835ec45e700deafc3520c79a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a383f16fcf240ef0a0008ce98145994c313e07436178e0354de22d644e1e6200"
     }
   }
