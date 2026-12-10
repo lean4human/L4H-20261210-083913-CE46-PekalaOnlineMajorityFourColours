@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every $n \\in \\{5,6,7\\}$, Algorithm has a strategy using at most four colours that guarantees a majority edge-colouring of the final graph against every Presenter strategy, when the final graph is required to have $n$ vertices and minimum degree exactly $2$?",
+      "id": "orders-and-joint-affirmative-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat, n ∈ [5, 6, 7] →\n    PekalaFourColours.AlgorithmWinsFor n (PekalaFourColours.edgesFor n).length\n      (PekalaFourColours.initialFor n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The game starts with an edgeless simple graph on $n$ vertices.",
+      "id": "finite-simple-edgeless-start",
+      "lean_fragment": "def PekalaFourColours.initialFor (n : Nat) : PekalaFourColours.State :=\n  List.replicate (PekalaFourColours.edgesFor n).length 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Algorithm knows $n$ and the required final minimum degree in advance.",
+      "id": "known-order-and-degree",
+      "lean_fragment": "def PekalaFourColours.AlgorithmWinsFor (n : Nat) : Nat → PekalaFourColours.State → Prop\n  | 0, s => PekalaFourColours.terminalBadFor n s = false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Presenter reveals a previously unrevealed edge at each move and may use the full history, including all colours assigned so far.",
+      "id": "adaptive-fresh-reveal",
+      "lean_fragment": "      ∀ e : Nat, e < (PekalaFourColours.edgesFor n).length →\n        PekalaFourColours.colourAt s e = 0 →\n          ∃ c : Fin (PekalaFourColours.replyCount s),\n            PekalaFourColours.AlgorithmWinsFor n fuel (PekalaFourColours.update s e (c.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Algorithm must colour that edge immediately and irrevocably from a fixed palette of four colours.",
+      "id": "immediate-irrevocable-palette",
+      "lean_fragment": "def PekalaFourColours.replyCount (s : PekalaFourColours.State) : Nat :=\n  min 4 (s.foldl max 0 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Presenter may stop when every vertex has degree at least $2$ and some vertex has degree $2$.",
+      "id": "legal-stop-exact-minimum-degree",
+      "lean_fragment": "  ((List.range n).all fun v => 2 <= PekalaFourColours.degreeFor n s v) &&\n  ((List.range n).any fun v => PekalaFourColours.degreeFor n s v == 2) &&",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a majority edge-colouring, for every vertex $v$ and colour $c$, at most $\\lfloor d(v)/2\\rfloor$ edges incident with $v$ have colour $c$, where $d(v)$ is the degree of $v$ in the final graph.",
+      "id": "majority-at-legal-final-graph",
+      "lean_fragment": "  ((List.range n).any fun v =>\n    (List.range 4).any fun c =>\n      PekalaFourColours.degreeFor n s v < 2 * PekalaFourColours.frequencyFor n s v (c + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0bd8a3a1cf3ee0ecf1944f34071b9dbd8e81bbfa",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target represents the joint affirmative question as finite perfect-information games. It gives each permissible next reveal a reply from the four-colour palette and excludes every legal final position with a majority violation.",
+      "credit": "Paweł Pękała posed Problem 11 in arXiv:2609.37973v1. The fixed TrureTuring theorem refutes the joint affirmative claim using its five-vertex instance.",
+      "motivation": "Problem 11 asks whether a four-colour strategy exists at each of three small orders in the adaptive online edge-colouring game with known minimum degree two. These orders are the gap between the small-order upper bound and the larger-order lower bound discussed in the paper.",
+      "statement": "Is it true that for every $n \\in \\{5,6,7\\}$, Algorithm has a strategy using at most four colours that guarantees a majority edge-colouring of the final graph against every Presenter strategy, when the final graph is required to have $n$ vertices and minimum degree exactly $2$?",
+      "title": "Pękała’s Problem 11 on four-colour online majority edge-colouring"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标用有限完全信息游戏表达联合肯定命题。对出题方的每次合法揭边，算法方都须从四色调色板中选择下一步，并保证任何合法终局都满足多数边着色条件。",
+      "credit": "Paweł Pękała 在 arXiv:2609.37973v1 第 11 题提出本问题。固定版本的 TrureTuring 声明通过五顶点实例否证联合肯定命题。",
+      "motivation": "第 11 题询问在顶点数和最终最小度预先已知的在线对抗式边着色游戏中，当最后的最小度恰为二时，五、六、七个顶点各自是否存在四色策略。这三个阶数位于论文给出的较小阶上界和较大阶下界之间。",
+      "statement": "对每个 $n \\in \\{5,6,7\\}$，算法方是否都存在一种至多使用四种颜色的策略，使得无论出题方采用何种策略，最终图的边着色都满足多数条件？最终图须有 $n$ 个顶点，且最小度恰为 $2$。",
+      "title": "Pękała 第 11 题：四色在线多数边着色"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083913-CE46-PekalaOnlineMajorityFourColours",
+  "review_scope": {
+    "boundary_cases": "Unrevealed slots are zero. Legal stops require every degree to be at least two and some degree to be two. The bad-stop check remains present when the fuel reaches zero.",
+    "correspondence": {
+      "conclusion": "For every selected order the existential strategy must handle all adaptive Presenter plays and meet the majority requirement at every legal stop.",
+      "correspondence": "The edge list enumerates all possible unordered pairs. AlgorithmWinsFor places a universal reveal before the reply, then excludes terminalBadFor at every position. Positive class labels represent palette colours.",
+      "definitions": "The undirected simple final graph consists of revealed edges. The majority cap is half the final degree rounded down for each vertex and each palette colour.",
+      "hypotheses": "Presenter reveals one fresh edge at a time and observes earlier colour replies. Algorithm knows the order and final minimum degree and immediately assigns one irreversible palette colour.",
+      "reviewer": "site-review-gANbQeyzndZIUaCPcH60bHE7rQ3FLwppME5L99tHsJA",
+      "scope": "The registered proposition is the joint affirmative part of Problem 11. The file models a separate game for each order. The fixed upstream result is a negation with a five-vertex witness.",
+      "source_statement": "Pękała's Problem 11 in section 6 on page 13 asks for the existence of a strategy using at most four colours at each of the orders five, six and seven when the final minimum degree is two."
+    },
+    "dependencies": "The target imports Mathlib and gives its own finite game definitions. The cited TrureTuring declaration belongs to the separately prepared disproof file.",
+    "domains": "Allowed vertex orders are five, six and seven. Each graph uses the simple undirected pairs of its fixed vertex range and a palette with at most four used colours.",
+    "nonvacuity": "At each admitted order the Presenter can reveal the edges of a spanning cycle and stop at minimum degree two. This supplies legal plays for each order.",
+    "preparer": "site-publication-0bd8a3a1cf3ee0ecf1944f34071b9dbd8e81bbfa",
+    "reviewer": "site-review-gANbQeyzndZIUaCPcH60bHE7rQ3FLwppME5L99tHsJA",
+    "source_sha256": "4858efbc7cf36ca5d4f4ccaefb7df95e43c97bec835ec45e700deafc3520c79a",
+    "target_digest": "a383f16fcf240ef0a0008ce98145994c313e07436178e0354de22d644e1e6200"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paweł Pękała"
+    ],
+    "locator": "§6, Problem 11, printed and PDF p. 13.",
+    "path": "README.md",
+    "prior_credit": "Pękała posed Problem 11 and gave an example where greedy requires five colours on five vertices. The cited TrureTuring declaration refutes the joint affirmative claim using a checked Presenter strategy on five vertices.",
+    "revision": "0bd8a3a1cf3ee0ecf1944f34071b9dbd8e81bbfa",
+    "sha256": "4858efbc7cf36ca5d4f4ccaefb7df95e43c97bec835ec45e700deafc3520c79a"
+  },
+  "source_digest": "4858efbc7cf36ca5d4f4ccaefb7df95e43c97bec835ec45e700deafc3520c79a",
+  "sources": {
+    "README.md": {
+      "sha256": "4858efbc7cf36ca5d4f4ccaefb7df95e43c97bec835ec45e700deafc3520c79a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- One entry per possible edge, with zero for a yet unrevealed edge. -/\nabbrev PekalaFourColours.State := List Nat\n\ndef PekalaFourColours.edges : List (Nat × Nat) :=\n  [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4),\n   (2, 3), (2, 4), (3, 4)]\n\ndef PekalaFourColours.edgesFor (n : Nat) : List (Nat × Nat) :=\n  if n = 5 then PekalaFourColours.edges else\n    (List.range n).flatMap fun u =>\n      ((List.range n).filter fun v => u < v).map fun v => (u, v)\n\ndef PekalaFourColours.colourAt (s : PekalaFourColours.State) (e : Nat) : Nat :=\n  s[e]?.getD 0\n\ndef PekalaFourColours.incidentFor (n e v : Nat) : Bool :=\n  let pair := (PekalaFourColours.edgesFor n)[e]?.getD (0, 0)\n  pair.1 == v || pair.2 == v\n\ndef PekalaFourColours.degreeFor (n : Nat) (s : PekalaFourColours.State) (v : Nat) : Nat :=\n  ((List.range (PekalaFourColours.edgesFor n).length).filter fun e =>\n    PekalaFourColours.colourAt s e != 0 && PekalaFourColours.incidentFor n e v).length\n\ndef PekalaFourColours.frequencyFor (n : Nat) (s : PekalaFourColours.State) (v c : Nat) : Nat :=\n  ((List.range (PekalaFourColours.edgesFor n).length).filter fun e =>\n    PekalaFourColours.colourAt s e == c && PekalaFourColours.incidentFor n e v).length\n\n/-- Presenter can stop with a loss for Algorithm exactly in these positions. -/\ndef PekalaFourColours.terminalBadFor (n : Nat) (s : PekalaFourColours.State) : Bool :=\n  ((List.range n).all fun v => 2 <= PekalaFourColours.degreeFor n s v) &&\n  ((List.range n).any fun v => PekalaFourColours.degreeFor n s v == 2) &&\n  ((List.range n).any fun v =>\n    (List.range 4).any fun c =>\n      PekalaFourColours.degreeFor n s v < 2 * PekalaFourColours.frequencyFor n s v (c + 1))\n\n/-- Number the used colours by first occurrence in the fixed edge list. -/\ndef PekalaFourColours.normalizeAux (seen : List Nat) : List Nat → List Nat\n  | [] => []\n  | c :: cs =>\n    if c == 0 then 0 :: PekalaFourColours.normalizeAux seen cs\n    else\n      let i := seen.idxOf c\n      if i < seen.length then (i + 1) :: PekalaFourColours.normalizeAux seen cs\n      else (seen.length + 1) :: PekalaFourColours.normalizeAux (seen ++ [c]) cs\n\ndef PekalaFourColours.normalize (s : PekalaFourColours.State) : PekalaFourColours.State :=\n  PekalaFourColours.normalizeAux [] s\n\ndef PekalaFourColours.update (s : PekalaFourColours.State) (e c : Nat) : PekalaFourColours.State :=\n  PekalaFourColours.normalize (s.set e c)\n\ndef PekalaFourColours.initialFor (n : Nat) : PekalaFourColours.State :=\n  List.replicate (PekalaFourColours.edgesFor n).length 0\n\n/-- A reply uses an existing colour or introduces one if fewer than four have been used. -/\ndef PekalaFourColours.replyCount (s : PekalaFourColours.State) : Nat :=\n  min 4 (s.foldl max 0 + 1)\n\n/-- Every legal reveal permits a reply that preserves a winning position. -/\ndef PekalaFourColours.AlgorithmWinsFor (n : Nat) : Nat → PekalaFourColours.State → Prop\n  | 0, s => PekalaFourColours.terminalBadFor n s = false\n  | fuel + 1, s =>\n      PekalaFourColours.terminalBadFor n s = false ∧\n      ∀ e : Nat, e < (PekalaFourColours.edgesFor n).length →\n        PekalaFourColours.colourAt s e = 0 →\n          ∃ c : Fin (PekalaFourColours.replyCount s),\n            PekalaFourColours.AlgorithmWinsFor n fuel (PekalaFourColours.update s e (c.val + 1))\n\n/-- The joint affirmative claim in Pękała’s Problem 11. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, n ∈ [5, 6, 7] →\n    PekalaFourColours.AlgorithmWinsFor n (PekalaFourColours.edgesFor n).length\n      (PekalaFourColours.initialFor n)\n",
+    "state": "preparing",
+    "target_digest": "a383f16fcf240ef0a0008ce98145994c313e07436178e0354de22d644e1e6200"
+  },
+  "target_id": "proposition"
+}
