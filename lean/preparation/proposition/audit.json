@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guarded orders are exactly five, six and seven. At these orders the distinct-edge budgets are respectively ten, fifteen and twenty-one.",
+      "clause": "orders-and-joint-affirmative-claim",
+      "conclusion": "The proposition affirms a four-colour winning strategy at every listed order. A failure at a single listed order negates the joint proposition.",
+      "definitions": "The final order is the length of the vertex range, while the initial fuel is the length of the list of available unordered edges.",
+      "dependencies": "The target depends on its own initial-state constructor, edge enumeration and recursive game predicate, all of which receive the same order.",
+      "hypotheses": "The selected order fixes the available labelled vertices and the terminal test imposes minimum degree exactly two.",
+      "nonvacuity": "Every admitted order has a simple cycle of that order and the cycle is a legal graph of minimum degree two.",
+      "quantifiers": "The outer universal quantifier ranges over natural numbers subject to membership in the list of the three specified orders. Strategy existence is evaluated separately at each order.",
+      "scope_and_credit": "This is the joint affirmative reading of Paweł Pękała's Problem 11. TrureTuring's later theorem supplies the separate five-vertex witness for its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs with equal endpoints are excluded and swapped endpoints name the same edge. Zero is reserved for a slot lacking a coloured edge.",
+      "clause": "finite-simple-edgeless-start",
+      "conclusion": "This gives the unique empty initial state on the specified labelled vertex set. Every revealed graph is simple.",
+      "definitions": "The edge list contains one pair for each unordered pair of distinct vertices. Its explicit five-vertex list agrees with the order used for the certificate.",
+      "dependencies": "The starting state is determined by edgesFor and List.replicate. The degree counters skip zero entries when they count incident edges.",
+      "hypotheses": "The graph uses a fixed vertex set. At the start every edge slot is zero, the reserved value for an unrevealed edge.",
+      "nonvacuity": "The list has ten, fifteen or twenty-one available edges at the respective orders, so initial moves exist.",
+      "quantifiers": "For each chosen order, vertices range from zero through the predecessor of that order. Each potential edge has a single slot.",
+      "scope_and_credit": "The empty start comes from Pękała's game description. Labels and the array of colours are representations used in this formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any order in the target uses the same minimum-degree requirement. States of smaller minimum degree can appear during play.",
+      "clause": "known-order-and-degree",
+      "conclusion": "Algorithm's reply choices may depend on the predetermined order and the predetermined stopping rule throughout that game.",
+      "definitions": "The known parameters are represented by the argument n and by the all-at-least-two and some-equal-two terminal condition.",
+      "dependencies": "The target supplies n to initialFor and AlgorithmWinsFor, and the latter uses terminalBadFor with that n after every update.",
+      "hypotheses": "The order and terminal requirement are fixed before the first reveal. The same inputs govern the initial state and all recursive calls.",
+      "nonvacuity": "For each allowed order, a cycle realizes the known pair of parameters and can be presented edge by edge.",
+      "quantifiers": "The order is chosen outside the recursive strategy predicate, and the required final minimum degree is the fixed constant two in every branch.",
+      "scope_and_credit": "The known minimum degree is introduced in Pękała's section 2 and made exact in section 3. Section 4 records advance knowledge of the order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A previously coloured edge is ineligible for revelation again. Fuel decreases once for each edge and the zero case tests whether Presenter can win by stopping.",
+      "clause": "adaptive-fresh-reveal",
+      "conclusion": "The recursion expresses an adaptive strategy across all plays. A partial colouring and the remaining fuel determine the legal continuations at any history.",
+      "definitions": "A reveal is a bounded edge index whose current colour field is zero. The next game state records the revealed edge and its colour class.",
+      "dependencies": "The choice condition uses the bounded edge list and its zero sentinel. The next position uses the update and consumes one unit of fuel.",
+      "hypotheses": "Presenter has access to the past colours and may select any fresh edge at this node of play. Each permitted choice must be answered.",
+      "nonvacuity": "The empty state offers legal moves and some reveal histories reach legal stopping positions, including the edges of a cycle.",
+      "quantifiers": "At each history the universal edge choice precedes the existential colour response. Subsequent edge choices occur after this response.",
+      "scope_and_credit": "The reveal order and irrevocable response are Pękała's adversarial game in section 1. The universal edge branch accounts for every move allowed by that game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty position has one representative reply. When all four classes are used, all four are available as choices and the fresh option is exhausted.",
+      "clause": "immediate-irrevocable-palette",
+      "conclusion": "Updating a single new edge preserves which earlier edges share a colour. Normalization globally renames the classes, and any unused palette name represents the fresh option.",
+      "definitions": "If k classes are used, the reply domain contains every existing class and one fresh class when k is below four. Positive class labels are contiguous after normalization.",
+      "dependencies": "The update sets the fresh slot and normalizes by first occurrence in the fixed edge list. Palette permutations preserve incidence and colour frequencies.",
+      "hypotheses": "Colours have interchangeable names and all previous assignments are irrevocable. The state starts all zero and only a fresh edge slot receives an assignment.",
+      "nonvacuity": "At every reachable state the maximum used class is nonnegative, so replyCount is at least one and the bounded reply space has an inhabitant.",
+      "quantifiers": "One reply is chosen for each possible fresh reveal before any move in the next recursive position. The reply belongs to the finite set of available classes.",
+      "scope_and_credit": "The fixed palette and immediate assignment implement Pękała's game. The TrureTuring dossier explains why using class representatives covers the named-colour game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex of degree zero or one prevents a legal stop. A position in which all vertices have degree at least three also fails the stated stopping requirement.",
+      "clause": "legal-stop-exact-minimum-degree",
+      "conclusion": "The recursive predicate excludes a bad legal stop at every position. If a play continues, the strategy must preserve this condition after the next reveal.",
+      "definitions": "Degree counts exactly the revealed incident edges. The conjunction of the two degree tests is equivalent to minimum degree equal to two.",
+      "dependencies": "The terminal check uses the same incidence and degree functions as the majority check and applies at zero fuel as well as at positive fuel.",
+      "hypotheses": "A position is eligible for Presenter to end the game when both degree tests hold. At such a position the majority condition must hold for Algorithm to win.",
+      "nonvacuity": "A cycle on the given vertex set meets both degree tests with equality at every vertex.",
+      "quantifiers": "A universal check over the vertex range establishes the lower degree bound. An existential check over the same range establishes attainment.",
+      "scope_and_credit": "The exact final minimum degree comes from Pękała's Problem 11 and agrees with the fixed-degree model in section 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At even degree equality with half is allowed. At odd degree the floor supplies the integral cap, and an unused colour has frequency zero.",
+      "clause": "majority-at-legal-final-graph",
+      "conclusion": "For a natural-number frequency m and degree d, m exceeds the floor of d divided by two exactly when d is strictly less than twice m.",
+      "definitions": "The degree is the number of revealed incident edges, and frequency counts those incident edges assigned to the selected class. These are integer counts.",
+      "dependencies": "DegreeFor and frequencyFor count the same incident edge universe, and the recursive winning predicate requires terminalBadFor to be false.",
+      "hypotheses": "The majority condition applies to any graph at a legal stop. The bad terminal predicate conjoins both exact-minimum-degree tests with the violation condition.",
+      "nonvacuity": "At a legal stop every degree is at least two. Degree two has cap one, allowing two distinct colours and detecting the repetition of either colour.",
+      "quantifiers": "A violation quantifies existentially over a vertex in the fixed vertex range and a colour class among the four positive labels. Excluding violations gives the universal majority condition.",
+      "scope_and_credit": "The mathematical majority definition is Pękała's section 1. The strict inequality in the terminal predicate writes the exact failure of that definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "08daabeaf7ba55b87c7ce7e6918faee2bc5984ca542312d46efda944d1003ae5",
+  "repository": "lean4human/L4H-20261210-083913-CE46-PekalaOnlineMajorityFourColours",
+  "reviewer_operation": "site-review-gANbQeyzndZIUaCPcH60bHE7rQ3FLwppME5L99tHsJA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript's original statement and assumptions cover the vertex orders, the edgeless simple graph, the public order and degree parameters, the adaptive fresh reveals, the immediate four-colour responses, the legal stopping rule and the majority condition. These clauses were checked against Pękała's Problem 11 and the game definitions in sections 1 through 4. The bounded recursion represents the resulting play because every reveal fills a different slot, and its terminal check rejects exactly the eligible stops with a strict majority violation.",
+  "source_digest": "4858efbc7cf36ca5d4f4ccaefb7df95e43c97bec835ec45e700deafc3520c79a",
+  "target_id": "proposition"
+}
