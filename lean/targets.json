@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083913-CE46-PekalaOnlineMajorityFourColours",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every $n \\in \\{5,6,7\\}$, Algorithm has a strategy using at most four colours that guarantees a majority edge-colouring of the final graph against every Presenter strategy, when the final graph is required to have $n$ vertices and minimum degree exactly $2$?",
+          "title": "Pękała’s Problem 11 on four-colour online majority edge-colouring",
+          "value": "This is the small-order case of the four-colour threshold in Problem 9. At minimum degree two, Pękała gives a three-colour strategy for $n\\le 4$ and a lower bound of five colours for $n\\ge 8$."
+        },
+        "zh": {
+          "statement": "对每个 $n \\in \\{5,6,7\\}$，算法方是否都存在一种至多使用四种颜色的策略，使得无论出题方采用何种策略，最终图的边着色都满足多数条件？最终图须有 $n$ 个顶点，且最小度恰为 $2$。",
+          "title": "Pękała 第 11 题：四色在线多数边着色",
+          "value": "这是第 9 题所问四色阈值在小阶图上的情形。对于最小度为二的最终图，Pękała 给出了 $n\\le 4$ 时的三色策略，以及 $n\\ge 8$ 时至少需要五色的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paweł Pękała"
+        ],
+        "locator": "§6, Problem 11, printed and PDF p. 13.",
+        "path": "README.md",
+        "prior_credit": "Pękała posed Problem 11 and gave an example where greedy requires five colours on five vertices. The cited TrureTuring declaration refutes the joint affirmative claim using a checked Presenter strategy on five vertices.",
+        "revision": "0bd8a3a1cf3ee0ecf1944f34071b9dbd8e81bbfa",
+        "sha256": "4858efbc7cf36ca5d4f4ccaefb7df95e43c97bec835ec45e700deafc3520c79a"
+      },
+      "state": "preparing",
+      "target_digest": "a383f16fcf240ef0a0008ce98145994c313e07436178e0354de22d644e1e6200"
+    }
+  }
 }
